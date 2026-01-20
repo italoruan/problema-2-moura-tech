@@ -1,10 +1,9 @@
-# 🛒 Loja API - Sistema E-commerce
+# Loja API - Sistema E-commerce
 
 Sistema completo de e-commerce com **gestão de produtos**, **carrinho de compras** e **checkout transacional**. 
 
----
 
-## 📋 Índice
+#Índice
 
 1. [Visão Geral](#-visão-geral)
 2. [Tecnologias](#-tecnologias)
@@ -18,23 +17,20 @@ Sistema completo de e-commerce com **gestão de produtos**, **carrinho de compra
 10. [Variáveis de Ambiente](#-variáveis-de-ambiente)
 11. [Troubleshooting](#-troubleshooting)
 
----
 
-## 📖 Visão Geral
+# Visão Geral
 
 Este projeto implementa uma loja virtual com as seguintes funcionalidades:
 
-- ✅ Cadastro e gestão de produtos (CRUD completo)
-- ✅ Carrinho de compras com cálculo automático de total
-- ✅ Checkout transacional com validação de estoque
-- ✅ Cancelamento de pedidos com rollback de estoque
-- ✅ Interface moderna e responsiva
+- Cadastro e gestão de produtos (CRUD completo)
+- Carrinho de compras com cálculo automático de total
+- Checkout transacional com validação de estoque
+- Cancelamento de pedidos com rollback de estoque
+- Interface moderna e responsiva
 
----
+# Tecnologias
 
-## 🛠 Tecnologias
-
-### Backend
+# Backend
 
 | Tecnologia | Versão | Descrição |
 |------------|--------|-----------|
@@ -46,7 +42,7 @@ Este projeto implementa uma loja virtual com as seguintes funcionalidades:
 | SpringDoc OpenAPI | 2.3.0 | Documentação Swagger |
 | Maven | 3.9+ | Gerenciador de dependências |
 
-### Frontend
+# Frontend
 
 | Tecnologia | Versão | Descrição |
 |------------|--------|-----------|
@@ -64,13 +60,11 @@ Este projeto implementa uma loja virtual com as seguintes funcionalidades:
 | Docker | 24+ | Containerização |
 | Docker Compose | 2.x | Orquestração de containers |
 
----
 
-## 🏗 Arquitetura do Projeto
+# Arquitetura do Projeto
 
 O projeto segue a **Arquitetura em Camadas** com separação clara de responsabilidades:
 
-```
 ┌─────────────────────────────────────────────────────────────┐
 │                   Frontend (React + Vite)                   │
 │                    http://localhost:3000                    │
@@ -96,51 +90,49 @@ O projeto segue a **Arquitetura em Camadas** com separação clara de responsabi
 │                      PostgreSQL                             │
 │                  http://localhost:5432                      │
 └─────────────────────────────────────────────────────────────┘
-```
 
----
 
-## 📁 Estrutura de Pastas
+# Estrutura de Pastas
 
-### Visão Geral
+# Visão Geral
 
 ```
 Ponto eletronico/
-├── 📄 pom.xml                    # Configuração Maven (dependências)
-├── 📄 README.md                  # Documentação do projeto
-├── 📄 docker-compose.yml         # Configuração Docker (PostgreSQL)
+├── pom.xml                    # Configuração Maven (dependências)
+├── README.md                  # Documentação do projeto
+├── docker-compose.yml         # Configuração Docker (PostgreSQL)
 │
-├── 📂 src/main/                  # Código-fonte Backend
-│   ├── 📂 java/com/desafio/loja/
-│   │   ├── 📄 LojaApplication.java      # Classe principal
-│   │   ├── 📂 config/                   # Configurações
-│   │   ├── 📂 controller/               # Endpoints REST
-│   │   ├── 📂 service/                  # Regras de negócio
-│   │   ├── 📂 repository/               # Acesso a dados
-│   │   ├── 📂 model/                    # Entidades JPA
-│   │   ├── 📂 dto/                      # Data Transfer Objects
-│   │   └── 📂 exception/                # Exceções customizadas
+├── src/main/                  # Código-fonte Backend
+│   ├── java/com/desafio/loja/
+│   │   ├── LojaApplication.java      # Classe principal
+│   │   ├── config/                   # Configurações
+│   │   ├── controller/               # Endpoints REST
+│   │   ├── service/                  # Regras de negócio
+│   │   ├── repository/               # Acesso a dados
+│   │   ├── model/                    # Entidades JPA
+│   │   ├── dto/                      # Data Transfer Objects
+│   │   └── exception/                # Exceções customizadas
 │   │
-│   └── 📂 resources/
-│       ├── 📄 application.properties    # Configurações da aplicação
-│       └── 📄 schema.sql                # DDL do banco de dados
+│   └── resources/
+│       ├── application.properties    # Configurações da aplicação
+│       └── schema.sql                # DDL do banco de dados
 │
-└── 📂 frontend/                  # Código-fonte Frontend
-    ├── 📄 package.json           # Dependências Node.js
-    ├── 📄 vite.config.js         # Configuração Vite
-    ├── 📄 index.html             # HTML principal
-    └── 📂 src/
-        ├── 📄 App.jsx            # Componente raiz
-        ├── 📄 main.jsx           # Entry point
-        ├── 📄 index.css          # Estilos globais (Tailwind)
-        ├── 📂 components/        # Componentes React
-        ├── 📂 pages/             # Páginas (rotas)
-        ├── 📂 context/           # Context API (estado global)
-        ├── 📂 services/          # Serviços de API
-        └── 📂 utils/             # Funções utilitárias
+└── frontend/                  # Código-fonte Frontend
+    ├── package.json           # Dependências Node.js
+    ├── vite.config.js         # Configuração Vite
+    ├── index.html             # HTML principal
+    └── src/
+        ├── App.jsx            # Componente raiz
+        ├── main.jsx           # Entry point
+        ├── index.css          # Estilos globais (Tailwind)
+        ├── components/        # Componentes React
+        ├── pages/             # Páginas (rotas)
+        ├── context/           # Context API (estado global)
+        ├── services/          # Serviços de API
+        └── utils/             # Funções utilitárias
 ```
 
-### Detalhamento Backend (`src/main/java/com/desafio/loja/`)
+# Detalhamento Backend (`src/main/java/com/desafio/loja/`)
 
 | Pasta | Arquivos | Responsabilidade |
 |-------|----------|------------------|
@@ -152,7 +144,7 @@ Ponto eletronico/
 | `dto/` | `ProductDTO.java`, `CartItemDTO.java`, `OrderResponseDTO.java`, etc. | Objetos de transferência |
 | `exception/` | `BusinessException.java`, `GlobalExceptionHandler.java`, etc. | Exceções e tratamento de erros |
 
-### Detalhamento Frontend (`frontend/src/`)
+# Detalhamento Frontend (`frontend/src/`)
 
 | Pasta | Arquivos | Responsabilidade |
 |-------|----------|------------------|
@@ -162,9 +154,8 @@ Ponto eletronico/
 | `services/` | `api.js`, `ProductService.js`, `CartService.js` | Comunicação com a API |
 | `utils/` | `formatters.js`, `imageUtils.js` | Funções auxiliares |
 
----
 
-## ⚙ Pré-requisitos
+# Pré-requisitos
 
 Antes de executar o projeto, certifique-se de ter instalado:
 
@@ -177,11 +168,10 @@ Antes de executar o projeto, certifique-se de ter instalado:
 | **Docker** | 24 | `docker --version` |
 | **Docker Compose** | 2.x | `docker compose version` |
 
----
 
-## 🚀 Guia de Instalação e Execução
+# Guia de Instalação e Execução
 
-### Passo 1: Clonar o Repositório
+# Passo 1: Clonar o Repositório
 
 ```bash
 git clone <URL_DO_REPOSITORIO>
@@ -190,7 +180,7 @@ cd "Ponto eletronico"
 
 ---
 
-### Passo 2: Iniciar o Banco de Dados (PostgreSQL)
+# Passo 2: Iniciar o Banco de Dados (PostgreSQL)
 
 **Opção A: Usando Docker Compose (Recomendado)**
 
@@ -221,11 +211,11 @@ docker run -d \
 CREATE DATABASE loja_db;
 ```
 
-> **✅ Verificação:** O banco deve estar acessível em `localhost:5432`
+> **Verificação:** O banco deve estar acessível em `localhost:5432`
 
 ---
 
-### Passo 3: Executar o Backend (Spring Boot)
+# Passo 3: Executar o Backend (Spring Boot)
 
 ```bash
 # Na raiz do projeto
@@ -235,14 +225,13 @@ cd "Ponto eletronico"
 mvn spring-boot:run
 ```
 
-> **📌 Primeira execução:** O Maven irá baixar todas as dependências automaticamente.  
+> **Primeira execução:** O Maven irá baixar todas as dependências automaticamente.  
 > Isso pode levar alguns minutos na primeira vez.
 
-> **✅ Verificação:** Acesse http://localhost:8080/swagger-ui.html
+> **Verificação:** Acesse http://localhost:8080/swagger-ui.html
 
----
 
-### Passo 4: Instalar Dependências do Frontend
+# Passo 4: Instalar Dependências do Frontend
 
 ```bash
 # Entrar na pasta do frontend
@@ -252,20 +241,19 @@ cd frontend
 npm install
 ```
 
----
 
-### Passo 5: Executar o Frontend (React)
+# Passo 5: Executar o Frontend (React)
 
 ```bash
 # Ainda na pasta frontend
 npm run dev
 ```
 
-> **✅ Verificação:** Acesse http://localhost:3000
+> **Verificação:** Acesse http://localhost:3000
 
 ---
 
-### Resumo dos Comandos (Copiar e Colar)
+# Resumo dos Comandos (Copiar e Colar)
 
 Execute estes comandos em sequência em **3 terminais diferentes**:
 
@@ -288,9 +276,7 @@ npm install
 npm run dev
 ```
 
----
-
-### URLs da Aplicação
+# URLs da Aplicação
 
 | Serviço | URL | Descrição |
 |---------|-----|-----------|
@@ -301,9 +287,9 @@ npm run dev
 
 ---
 
-## 📡 Endpoints da API
+# Endpoints da API
 
-### Produtos (`/products`)
+# Produtos (`/products`)
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
@@ -327,7 +313,7 @@ Content-Type: application/json
 }
 ```
 
-### Carrinho (`/cart`)
+# Carrinho (`/cart`)
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
@@ -370,7 +356,7 @@ Content-Type: application/json
 
 ---
 
-## 📖 Documentação Swagger
+# Documentação Swagger
 
 Acesse a documentação interativa da API:
 
@@ -383,16 +369,16 @@ A documentação inclui:
 
 ---
 
-## ⭐ Diferenciais Implementados
+# Diferenciais Implementados
 
-### ✅ Arquitetura em Camadas (SOLID)
+# Arquitetura em Camadas (SOLID)
 
 - **Single Responsibility**: Cada classe tem uma única responsabilidade
 - **Controller**: Apenas recebe requisições e delega para Service
 - **Service**: Toda lógica de negócio centralizada
 - **Repository**: Apenas acesso a dados
 
-### ✅ Tratamento de Exceções Global
+# Tratamento de Exceções Global
 
 ```java
 @RestControllerAdvice
@@ -410,7 +396,7 @@ public class GlobalExceptionHandler {
 - `InsufficientStockException` - Estoque insuficiente
 - `InvalidValueException` - Valor inválido (preço negativo)
 
-### ✅ Validações de Negócio
+# Validações de Negócio
 
 | Validação | Camada | Descrição |
 |-----------|--------|-----------|
@@ -419,7 +405,7 @@ public class GlobalExceptionHandler {
 | Estoque no Checkout | Service | Verifica disponibilidade antes de vender |
 | Decremento Automático | Service | Atualiza estoque após venda |
 
-### ✅ Transações com Rollback Automático
+# Transações com Rollback Automático
 
 ```java
 @Transactional
@@ -428,7 +414,7 @@ public Order checkout(List<CartItemDTO> items) {
 }
 ```
 
-### ✅ Frontend Moderno
+# Frontend Moderno
 
 - **Context API** para gerenciamento do carrinho
 - **Sistema de Toast** para feedback visual
@@ -437,7 +423,7 @@ public Order checkout(List<CartItemDTO> items) {
 
 ---
 
-## 🔐 Variáveis de Ambiente
+# Variáveis de Ambiente
 
 O projeto suporta variáveis de ambiente para configuração:
 
@@ -453,7 +439,7 @@ DB_USERNAME=meuuser DB_PASSWORD=minhasenha mvn spring-boot:run
 
 ---
 
-## 🐳 Docker Compose
+# Docker Compose
 
 O arquivo `docker-compose.yml` configura o PostgreSQL com:
 
@@ -478,9 +464,9 @@ docker compose down -v
 
 ---
 
-## ❓ Troubleshooting
+# Troubleshooting
 
-### Erro: "Connection refused" ao conectar no banco
+# Erro: "Connection refused" ao conectar no banco
 
 ```bash
 # Verificar se o container está rodando
@@ -490,7 +476,7 @@ docker ps
 docker start loja-postgres
 ```
 
-### Erro: "Port 8080 already in use"
+# Erro: "Port 8080 already in use"
 
 ```bash
 # Linux/Mac - Encontrar processo na porta
@@ -500,7 +486,7 @@ lsof -i :8080
 kill -9 <PID>
 ```
 
-### Erro: "npm install" demora muito
+# Erro: "npm install" demora muito
 
 ```bash
 # Limpar cache do npm
@@ -510,7 +496,7 @@ npm cache clean --force
 npm install
 ```
 
-### Erro: Maven não encontrado
+# Erro: Maven não encontrado
 
 ```bash
 # Instalar Maven (Ubuntu/Debian)
@@ -522,7 +508,7 @@ sudo apt install maven
 
 ---
 
-## 📝 Checklist de Requisitos
+# Checklist de Requisitos
 
 - [x] Cadastro de produto bloqueia valores negativos
 - [x] O checkout diminui a quantidade no estoque
@@ -536,12 +522,16 @@ sudo apt install maven
 
 ---
 
-## 👨‍💻 Autor
+# Autor
 
-Desenvolvido como **Desafio Técnico**
+- Ítalo Ruan Ribeiro Soares 
+- Arthur Fellype dos Santos Campos 
+- Joao pedro marques alvarez 
+- Gabriel Lourinaldo de Oliveira Silva 
+- Gabriel Lourinaldo de Oliveira Silva 
+- Gustavo Henrique da Silva
 
----
 
-## 📄 Licença
+# Licença
 
 Este projeto é de uso educacional/demonstrativo.
